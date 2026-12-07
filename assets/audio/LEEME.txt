@@ -1,14 +1,18 @@
 # Archivos de audio
 
-La invitación usa por defecto un video de YouTube, así que esta carpeta
-puede quedar vacía.
+Aquí está la canción de la invitación:
 
-Si prefieres usar un MP3 local:
+```
+assets/audio/quinceanera.m4a
+```
 
-1. Copia tu canción aquí, por ejemplo:
-   assets/audio/cancion.mp3
+Es la versión exacta del enlace https://youtu.be/eEZNYecVW7I y ya está
+configurada en `CONFIG.playlist` dentro de `script.js`.
 
-2. Abre `script.js` y cambia la canción en `CONFIG.playlist`:
+Para cambiarla:
+
+1. Copia tu canción en esta carpeta.
+2. Abre `script.js` y actualiza `CONFIG.playlist`:
 
 ```js
 {
@@ -18,4 +22,5 @@ Si prefieres usar un MP3 local:
 }
 ```
 
-No mezcles canciones de YouTube con MP3 en la misma lista.
+Puedes usar MP3, M4A, OGG u otro formato compatible con el navegador.
+No mezcles canciones de YouTube con archivos locales en la misma lista.

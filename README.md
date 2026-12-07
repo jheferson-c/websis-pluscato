@@ -43,7 +43,7 @@ También incluye diseño responsive, animaciones suaves, pétalos decorativos, b
 │   ├── qr/
 │   │   ├── qr-fotos.png    ← QR real de la carpeta Recuerdos 15 años
 │   │   └── qr-placeholder.svg
-│   └── audio/              ← opcional: tus archivos MP3
+│   └── audio/              ← canción de la invitación (quinceanera.m4a)
 │       └── LEEME.txt
 ├── .gitignore
 ├── .nojekyll
@@ -141,9 +141,23 @@ gallery: [
 
 ## 5. Agregar la canción
 
-La invitación ya usa **“Quinceañera” de Thalía** desde YouTube. El reproductor toma el video y la música empieza al presionar **play**.
+La invitación ya incluye la canción **“Quinceañera” de Thalía**, descargada en `assets/audio/quinceanera.m4a`. Es la versión exacta del enlace `https://youtu.be/eEZNYecVW7I` y empieza al presionar **play**.
 
 Para cambiarla, abre `script.js` y edita `CONFIG.playlist`:
+
+```js
+playlist: [
+  {
+    title: "Quinceañera — Thalía",
+    hint: "Un clásico para acompañar esta noche.",
+    src: "./assets/audio/quinceanera.m4a",
+  },
+],
+```
+
+Puedes reemplazar el archivo conservando el nombre, o cambiar la ruta `src` por la de tu propia canción (MP3, M4A, OGG…).
+
+También puedes usar un video de YouTube en lugar de un archivo local:
 
 ```js
 playlist: [
@@ -157,21 +171,10 @@ playlist: [
 
 El `youtubeId` es la parte final del enlace: en `https://youtu.be/xpl5zrWpwOs`, el ID es **`xpl5zrWpwOs`**.
 
-También puedes usar un MP3 local en lugar de YouTube:
-
-```js
-playlist: [
-  {
-    title: "Nombre de la canción - Artista",
-    hint: "Un pedacito de mí para acompañar este momento.",
-    src: "./assets/audio/cancion.mp3",
-  },
-],
-```
-
 Puedes agregar más canciones copiando el bloque. Los botones anterior/siguiente recorren la lista.
 
-> No mezcles canciones de YouTube con MP3 en la misma lista: usa un solo tipo.
+> No mezcles canciones de YouTube con archivos locales en la misma lista: usa un solo tipo.
+> Si eliges YouTube, el video debe permitir reproducción incrustada (algunos muestran el error 150).
 > Los navegadores no permiten autoplay con sonido: la música inicia cuando la persona presiona play.
 
 ---
@@ -271,7 +274,7 @@ Después activa Pages como se indica arriba (Settings → Pages → Deploy from 
 | Problema | Solución |
 | --- | --- |
 | Una foto no aparece | Revisa que el nombre y la extensión coincidan exactamente (GitHub distingue mayúsculas de minúsculas). |
-| La música no suena | Confirma que el `youtubeId` en `CONFIG.playlist` sea correcto y que el video permita reproducción incrustada. Si usas MP3, revisa que el archivo esté en `assets/audio/`. |
+| La música no suena | Confirma que `assets/audio/quinceanera.m4a` exista y que la ruta en `CONFIG.playlist` sea correcta. Si usas YouTube, revisa el `youtubeId` y que el video permita reproducción incrustada. |
 | El contador muestra la fecha pendiente | Revisa el formato de `eventDate` en `script.js`. |
 | Los enlaces de Maps/Drive no llevan a nada | Reemplaza los `href` de ejemplo en `index.html`. |
 | Los cambios no se ven en GitHub Pages | Espera 1–2 minutos, recarga con `Ctrl + F5` y revisa que hayas hecho commit/push. |

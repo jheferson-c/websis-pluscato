@@ -34,20 +34,22 @@ const CONFIG = {
 
   /* ---------------------------------------------------------
      ✏️ CANCIÓN(ES)
-     · Opción 1 (recomendada): usa un video de YouTube.
-       Copia solo el ID del enlace: youtu.be/ID o watch?v=ID.
+     · La canción actual está descargada en assets/audio/ y se
+       reproduce con "src". Es la versión exacta del enlace
+       https://youtu.be/eEZNYecVW7I
+     · También puedes usar un video de YouTube: copia solo el ID
+       del enlace (youtu.be/ID o watch?v=ID) en "youtubeId".
        Ejemplo: https://youtu.be/xpl5zrWpwOs  →  youtubeId: "xpl5zrWpwOs"
-     · Opción 2: coloca un MP3 en assets/audio/ y usa "src".
-       No mezcles YouTube y MP3 en la misma lista.
+     · No mezcles YouTube y archivos locales en la misma lista.
      · Puedes agregar varias canciones separadas por comas.
      --------------------------------------------------------- */
   playlist: [
     {
       title: "Quinceañera — Thalía",
       hint: "Un clásico para acompañar esta noche.",
-      youtubeId: "xpl5zrWpwOs",
+      src: "./assets/audio/quinceanera.m4a",
     },
-    // Ejemplo con un MP3 local (descomenta y edita):
+    // Ejemplo con otra canción local (descomenta y edita):
     // {
     //   title: "Otra canción - Artista",
     //   hint: "Otro recuerdo hecho música.",
@@ -401,7 +403,7 @@ function initMusicPlayer() {
     setStatus(
       useYouTube
         ? "No se pudo reproducir el video · revisa el enlace en script.js"
-        : "Música no disponible · agrega tu MP3 en assets/audio/",
+        : "Música no disponible · revisa el archivo en assets/audio/",
       true
     );
   };
@@ -568,7 +570,7 @@ function initMusicPlayer() {
       setStatus(
         useYouTube
           ? "Música pendiente · configura el enlace en script.js"
-          : "Música pendiente · agrega tu MP3 en assets/audio/",
+          : "Música pendiente · revisa el archivo en assets/audio/",
         true
       );
       return;
@@ -613,7 +615,7 @@ function initMusicPlayer() {
       showToast(
         useYouTube
           ? "Configura el enlace de YouTube en script.js."
-          : "Agrega tu canción en assets/audio/ y configúrala en script.js."
+          : "Revisa la canción en assets/audio/ y su ruta en script.js."
       );
       return;
     }
@@ -635,7 +637,7 @@ function initMusicPlayer() {
 
     if (audio.paused) {
       /* La primera reproducción carga el archivo recién en ese momento,
-         para no mostrar errores si todavía no has agregado tu MP3. */
+         para no mostrar errores si todavía no has agregado tu canción. */
       if (!sourceLoaded) loadTrack(trackIndex);
 
       try {
@@ -660,7 +662,7 @@ function initMusicPlayer() {
     loadTrack(nextIndex, wasPlaying);
   };
 
-  /* Eventos del audio local (solo cuando la canción es un MP3) */
+  /* Eventos del audio local (solo cuando la canción es un archivo) */
   if (audio) {
     audio.addEventListener("loadedmetadata", () => {
       audioError = false;
@@ -760,7 +762,7 @@ function initMusicPlayer() {
     setStatus(
       useYouTube
         ? "Música pendiente · configura el enlace en script.js"
-        : "Música pendiente · agrega tu MP3 en assets/audio/",
+        : "Música pendiente · revisa el archivo en assets/audio/",
       true
     );
   } else {
