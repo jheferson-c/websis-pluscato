@@ -767,7 +767,12 @@ function initMusicPlayer() {
     );
   } else {
     applyTrackUI();
-    if (useYouTube) createYouTubePlayer();
+    if (useYouTube) {
+      createYouTubePlayer();
+    } else {
+      /* Precarga los metadatos para mostrar la duración antes de play. */
+      loadTrack(trackIndex);
+    }
   }
 }
 
