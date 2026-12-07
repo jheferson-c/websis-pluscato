@@ -27,10 +27,10 @@ const CONFIG = {
   /* ---------------------------------------------------------
      ✏️ FECHA Y HORA DEL EVENTO
      Formato: "AAAA-MM-DDTHH:MM:SS" en hora local (24 h).
-     Ejemplo: "2027-04-18T19:00:00" = 18 de abril de 2027, 7:00 p.m.
+     Ejemplo: "2026-12-26T16:00:00" = 26 de diciembre de 2026, 4:00 p.m.
      Este valor actualiza la portada, las tarjetas y el contador.
      --------------------------------------------------------- */
-  eventDate: "2027-04-18T19:00:00",
+  eventDate: "2026-12-26T16:00:00",
 
   /* ---------------------------------------------------------
      ✏️ CANCIÓN(ES)

@@ -1,7 +1,9 @@
-# Mis 15 Años · Invitación virtual
+# Mis 15 Años · Isabel Dayana — Invitación virtual
 
 Invitación web interactiva de 15 años, hecha **solo con HTML, CSS y JavaScript vanilla**.
 No usa frameworks, backend ni servicios de pago, y está lista para publicarse gratis en **GitHub Pages**.
+
+**Evento:** sábado 26 de diciembre de 2026, 16:00 · Salón de Eventos "Independiente" · Cala Cala, Cochabamba.
 
 ---
 
@@ -71,11 +73,11 @@ La **fecha y la hora** no se escriben en el HTML: se cambian en `script.js` (ver
 Abre `script.js` y edita la primera línea de `CONFIG`:
 
 ```js
-eventDate: "2027-04-18T19:00:00",
+eventDate: "2026-12-26T16:00:00",
 ```
 
 Formato: `"AAAA-MM-DDTHH:MM:SS"` en hora local, 24 horas.
-Ejemplo: `"2027-04-18T19:00:00"` = 18 de abril de 2027, 7:00 p.m.
+Ejemplo: `"2026-12-26T16:00:00"` = 26 de diciembre de 2026, 4:00 p.m.
 
 Ese único valor actualiza la portada, las tarjetas de fecha/hora y la cuenta regresiva.
 
