@@ -1,7 +1,0 @@
-.app-layout { min-height: 100vh; background: #f3f6fb; }
-.page-content { margin-left: 260px; padding: 32px; min-height: 100vh; }
-.page-panel { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 8px 28px rgba(21, 41, 75, .08); }
-.page-title { margin: 0 0 6px; color: #163d63; font-size: 1.7rem; }
-.page-subtitle { margin: 0 0 24px; color: #65758a; }
-.empty-state { padding: 36px; text-align: center; color: #65758a; }
-@media (max-width: 820px) { .page-content { margin-left: 0; padding: 82px 16px 24px; } }

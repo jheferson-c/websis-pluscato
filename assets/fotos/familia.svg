@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125" role="img" aria-label="FotografÃ­a de ejemplo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1e6d8"/>
+      <stop offset="0.55" stop-color="#ecd8d1"/>
+      <stop offset="1" stop-color="#e2c6bf"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="54"/>
+    </filter>
+    <g id="sprig" fill="none" stroke="#8a5260" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 100c-1-28 1-58 0-92"/>
+      <path d="M50 82C36 76 27 64 25 51c14 5 23 17 25 31Z"/>
+      <path d="M50 66c14-6 23-18 25-31-14 5-23 17-25 31Z"/>
+      <path d="M50 50C38 45 31 36 29 25c12 4 19 13 21 25Z"/>
+      <path d="M50 36c12-5 19-14 21-25-12 4-19 13-21 25Z"/>
+      <g transform="translate(50 10)">
+        <circle r="4"/>
+        <path d="M0-5c-6-9-2-20 6-21 4 7 1 15-6 21Z"/>
+        <path d="M4 0c9-4 19 1 19 9-8 3-15-1-19-9Z"/>
+        <path d="M-4 0C-13-4-23 1-23 9c8 3 15-1 19-9Z"/>
+        <path d="M0 4c6 9 2 20-6 21-4-7-1-15 6-21Z"/>
+        <circle r="2" fill="#8a5260" stroke="none"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="900" height="1125" fill="url(#bg)"/>
+
+  <g filter="url(#soft)" opacity="0.8">
+    <circle cx="162" cy="169" r="198" fill="#fff8f4" opacity="0.8"/>
+    <circle cx="765" cy="338" r="171" fill="#f8dde2" opacity="0.7"/>
+    <circle cx="198" cy="990" r="225" fill="#edd7bd" opacity="0.5"/>
+  </g>
+
+  <use href="#sprig" transform="translate(33 842) scale(2.5) rotate(-8)"/>
+  <use href="#sprig" transform="translate(867 842) scale(-2.5 2.5) rotate(8)"/>
+
+  <rect x="22" y="22" width="856" height="1081" rx="11" fill="none" stroke="#c9a46a" stroke-width="1.6" opacity="0.6"/>
+
+  <g opacity="0.5" transform="translate(450 439) scale(0.64)" fill="none" stroke="#7a4353" stroke-width="2.2" stroke-linecap="round">
+    <rect x="-38" y="-24" width="76" height="52" rx="9"/>
+    <path d="M-14-24l7-11h14l7 11"/>
+    <circle cy="2" r="14"/>
+    <circle cy="2" r="6"/>
+  </g>
+
+  <text x="450" y="574" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="5.4" fill="#7a4353">TU FOTO AQUÃ</text>
+  <text x="450" y="624" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-style="italic" fill="#9a756e">Reemplaza esta imagen en assets/fotos/</text>
+</svg>

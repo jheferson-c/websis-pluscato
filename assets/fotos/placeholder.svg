@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Imagen no disponible">
+  <rect width="800" height="800" fill="#f4e6e8"/>
+  <rect x="24" y="24" width="752" height="752" rx="10" fill="none" stroke="#c9a46a" stroke-width="2" opacity="0.6"/>
+  <g transform="translate(400 350)" fill="none" stroke="#a37a3f" stroke-width="4" opacity="0.6" stroke-linecap="round">
+    <rect x="-90" y="-60" width="180" height="125" rx="22"/>
+    <path d="M-35-60l16-26h38l16 26"/>
+    <circle cy="2" r="34"/>
+    <circle cy="2" r="14"/>
+  </g>
+  <text x="400" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#8e4a5f">Foto no disponible</text>
+  <text x="400" y="558" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-style="italic" fill="#9a756e">Agrega la imagen en assets/fotos/</text>
+</svg>

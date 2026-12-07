@@ -1,0 +1,746 @@
+/* ============================================================
+   INVITACIÓN DE 15 AÑOS — JAVASCRIPT
+   ------------------------------------------------------------
+   Todo lo que necesitas cambiar está en CONFIG (justo abajo).
+   No hace falta tocar el resto del archivo salvo que quieras
+   personalizar el comportamiento.
+
+   CONTENIDO
+   1. Configuración editable
+   2. Fecha y hora del evento
+   3. Cuenta regresiva
+   4. Galería de recuerdos
+   5. Lightbox (visor de fotos)
+   6. Reproductor de música
+   7. Pétalos decorativos
+   8. Animaciones al hacer scroll
+   9. Barra de progreso y reproductor flotante
+   10. Utilidades (avisos e imágenes de respaldo)
+   ============================================================ */
+
+"use strict";
+
+/* ============================================================
+   1. CONFIGURACIÓN EDITABLE
+   ============================================================ */
+const CONFIG = {
+  /* ---------------------------------------------------------
+     ✏️ FECHA Y HORA DEL EVENTO
+     Formato: "AAAA-MM-DDTHH:MM:SS" en hora local (24 h).
+     Ejemplo: "2027-04-18T19:00:00" = 18 de abril de 2027, 7:00 p.m.
+     Este valor actualiza la portada, las tarjetas y el contador.
+     --------------------------------------------------------- */
+  eventDate: "2027-04-18T19:00:00",
+
+  /* ---------------------------------------------------------
+     ✏️ CANCIÓN(ES)
+     · Coloca tu archivo MP3 dentro de assets/audio/
+     · Cambia "src" por la ruta del archivo.
+     · Puedes agregar varias canciones separadas por comas.
+     · Si todavía no tienes MP3, deja el arreglo con esta canción
+       de ejemplo: el reproductor mostrará un aviso claro.
+     --------------------------------------------------------- */
+  playlist: [
+    {
+      title: "[Nombre de la canción - Artista]",
+      hint: "Un pedacito de mí para acompañar este momento.",
+      src: "./assets/audio/cancion.mp3",
+    },
+    // Ejemplo de una segunda canción (descomenta y edita):
+    // {
+    //   title: "Otra canción - Artista",
+    //   hint: "Otro recuerdo hecho música.",
+    //   src: "./assets/audio/otra-cancion.mp3",
+    // },
+  ],
+
+  /* ---------------------------------------------------------
+     ✏️ GALERÍA "MIS RECUERDOS"
+     · Para AGREGAR una foto: copia un bloque { ... } y edítalo.
+     · Para QUITAR una foto: borra su bloque completo.
+     · Para REEMPLAZARLA: cambia el "src" o el archivo en
+       assets/fotos/ conservando el mismo nombre.
+     · "caption" es el texto que aparece debajo de la Polaroid.
+     Recomendación: fotos cuadradas (1:1) para que se vean mejor.
+     --------------------------------------------------------- */
+  gallery: [
+    { src: "./assets/fotos/recuerdo-1.svg", caption: "Mi infancia" },
+    { src: "./assets/fotos/recuerdo-2.svg", caption: "Con mi familia" },
+    { src: "./assets/fotos/recuerdo-3.svg", caption: "Mi primer viaje" },
+    { src: "./assets/fotos/recuerdo-4.svg", caption: "Risas de siempre" },
+    { src: "./assets/fotos/recuerdo-5.svg", caption: "Mi lugar favorito" },
+    { src: "./assets/fotos/recuerdo-6.svg", caption: "Un día soñado" },
+  ],
+
+  /* ✏️ Pétalos decorativos: true para mostrarlos, false para ocultarlos. */
+  petals: true,
+};
+
+/* ============================================================
+   2. FECHA Y HORA DEL EVENTO
+   ============================================================ */
+const eventDate = new Date(CONFIG.eventDate);
+const isValidDate = !Number.isNaN(eventDate.getTime());
+
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function formatEventDate(date) {
+  return capitalize(
+    new Intl.DateTimeFormat("es-MX", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(date)
+  );
+}
+
+function formatEventTime(date) {
+  return new Intl.DateTimeFormat("es-MX", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date);
+}
+
+function renderEventDate() {
+  if (!isValidDate) {
+    console.warn(
+      "⚠️ La fecha del evento no es válida. Revisa CONFIG.eventDate en script.js (formato AAAA-MM-DDTHH:MM:SS)."
+    );
+    return;
+  }
+
+  document.querySelectorAll("[data-event-date]").forEach((element) => {
+    element.textContent = formatEventDate(eventDate);
+  });
+
+  document.querySelectorAll("[data-event-time]").forEach((element) => {
+    element.textContent = formatEventTime(eventDate);
+  });
+}
+
+/* ============================================================
+   3. CUENTA REGRESIVA
+   ============================================================ */
+function initCountdown() {
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
+  const messageEl = document.getElementById("countdownMessage");
+
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl || !messageEl) return;
+
+  const pad = (value) => String(value).padStart(2, "0");
+  let timer = null;
+
+  if (!isValidDate) {
+    messageEl.textContent =
+      "La fecha del evento está pendiente. Configúrala en script.js.";
+    return;
+  }
+
+  const target = eventDate.getTime();
+
+  function tick() {
+    const difference = target - Date.now();
+
+    if (difference <= 0) {
+      daysEl.textContent = "00";
+      hoursEl.textContent = "00";
+      minutesEl.textContent = "00";
+      secondsEl.textContent = "00";
+      messageEl.textContent =
+        "¡Hoy es el gran día! Gracias por acompañarme en esta nueva etapa.";
+      if (timer) window.clearInterval(timer);
+      return;
+    }
+
+    const totalSeconds = Math.floor(difference / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+  }
+
+  tick();
+  timer = window.setInterval(tick, 1000);
+}
+
+/* ============================================================
+   4. GALERÍA DE RECUERDOS
+   ============================================================ */
+const galleryData = Array.isArray(CONFIG.gallery)
+  ? CONFIG.gallery.filter((photo) => photo && photo.src)
+  : [];
+
+const galleryEl = document.getElementById("gallery");
+const rotations = [-4.2, 3.1, -2.4, 4.4, -3.2, 2.2, -3.8, 2.8];
+
+function renderGallery() {
+  if (!galleryEl) return;
+
+  if (galleryData.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "gallery-empty";
+    empty.textContent =
+      "Pronto agregaré nuevos recuerdos. Mientras tanto, ¡gracias por acompañarme!";
+    galleryEl.append(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  galleryData.forEach((photo, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "polaroid-wrap reveal";
+    wrapper.style.setProperty("--delay", `${(index % 3) * 90}ms`);
+
+    const figure = document.createElement("figure");
+    figure.className = "polaroid";
+    figure.dataset.index = String(index);
+    figure.style.setProperty("--rotate", `${rotations[index % rotations.length]}deg`);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "polaroid__btn";
+    button.setAttribute(
+      "aria-label",
+      `Ampliar foto: ${photo.caption || `recuerdo ${index + 1}`}`
+    );
+
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = photo.caption || `Recuerdo ${index + 1}`;
+    image.loading = "lazy";
+    image.width = 800;
+    image.height = 800;
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = photo.caption || "";
+
+    button.append(image);
+    figure.append(button, caption);
+    wrapper.append(figure);
+    fragment.append(wrapper);
+  });
+
+  galleryEl.append(fragment);
+
+  galleryEl.addEventListener("click", (event) => {
+    const button = event.target.closest(".polaroid__btn");
+    if (!button) return;
+
+    const figure = button.closest(".polaroid");
+    if (!figure) return;
+
+    openLightbox(Number(figure.dataset.index));
+  });
+}
+
+/* ============================================================
+   5. LIGHTBOX (VISOR DE FOTOS)
+   ============================================================ */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+
+let currentPhoto = 0;
+let lastFocusedElement = null;
+
+function openLightbox(index) {
+  if (!lightbox || !lightboxImg || !lightboxCaption) return;
+  if (galleryData.length === 0) return;
+
+  currentPhoto = (index + galleryData.length) % galleryData.length;
+  const photo = galleryData[currentPhoto];
+
+  lightboxImg.src = photo.src;
+  lightboxImg.alt = photo.caption || "Recuerdo";
+  lightboxCaption.textContent = photo.caption || "";
+
+  if (lightbox.hidden) {
+    lastFocusedElement = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add("is-locked");
+    lightboxClose?.focus();
+  }
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+
+  lightbox.hidden = true;
+  lightboxImg.src = "";
+  document.body.classList.remove("is-locked");
+
+  if (lastFocusedElement instanceof HTMLElement) {
+    lastFocusedElement.focus();
+  }
+}
+
+function showAdjacentPhoto(direction) {
+  openLightbox(currentPhoto + direction);
+}
+
+if (lightbox) {
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => showAdjacentPhoto(-1));
+  lightboxNext?.addEventListener("click", () => showAdjacentPhoto(1));
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showAdjacentPhoto(-1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showAdjacentPhoto(1);
+    }
+  });
+}
+
+/* ============================================================
+   6. REPRODUCTOR DE MÚSICA
+   ============================================================ */
+function initMusicPlayer() {
+  const player = document.getElementById("player");
+  const songTitle = document.getElementById("songTitle");
+  const songHint = document.getElementById("songHint");
+  const playBtn = document.getElementById("playBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const likeBtn = document.getElementById("likeBtn");
+  const progressBar = document.getElementById("progressBar");
+  const progressFill = document.getElementById("progressFill");
+  const timeCurrent = document.getElementById("timeCurrent");
+  const timeTotal = document.getElementById("timeTotal");
+  const audioStatus = document.getElementById("audioStatus");
+  const statusText = audioStatus?.querySelector("span");
+  const miniPlayer = document.getElementById("miniPlayer");
+
+  if (!player || !playBtn || !progressBar || !progressFill) return;
+
+  const playlist = Array.isArray(CONFIG.playlist)
+    ? CONFIG.playlist.filter((track) => track && track.title && track.src)
+    : [];
+
+  const audio = new Audio();
+  audio.preload = "metadata";
+
+  let trackIndex = 0;
+  let audioError = false;
+  let sourceLoaded = false;
+  let isLiked = false;
+
+  const setStatus = (text, isError = false) => {
+    if (statusText) statusText.textContent = text;
+    audioStatus?.classList.toggle("is-missing", isError);
+  };
+
+  const setPlayingState = (playing) => {
+    player.classList.toggle("is-playing", playing);
+    miniPlayer?.classList.toggle("is-playing", playing);
+    playBtn.setAttribute(
+      "aria-label",
+      playing ? "Pausar canción" : "Reproducir canción"
+    );
+    miniPlayer?.setAttribute(
+      "aria-label",
+      playing ? "Mi canción: pausar" : "Mi canción: reproducir"
+    );
+  };
+
+  const formatSeconds = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+    const total = Math.floor(seconds);
+    const minutes = Math.floor(total / 60);
+    const remaining = total % 60;
+    return `${minutes}:${String(remaining).padStart(2, "0")}`;
+  };
+
+  const updateStatusForPause = () => {
+    if (!audioError) setStatus("En pausa");
+  };
+
+  const handleAudioError = () => {
+    audioError = true;
+    sourceLoaded = false;
+    setPlayingState(false);
+    setStatus(
+      "Música no disponible · agrega tu MP3 en assets/audio/",
+      true
+    );
+  };
+
+  const resetProgress = () => {
+    progressFill.style.width = "0%";
+    progressBar.setAttribute("aria-valuenow", "0");
+    if (timeCurrent) timeCurrent.textContent = "0:00";
+    if (timeTotal) timeTotal.textContent = "0:00";
+  };
+
+  const applyTrackUI = () => {
+    const track = playlist[trackIndex];
+    if (!track) return;
+
+    if (songTitle) songTitle.textContent = track.title;
+    if (songHint) {
+      songHint.textContent =
+        track.hint || "Un pedacito de mí para acompañar este momento.";
+    }
+    if (miniPlayer) miniPlayer.title = track.title;
+  };
+
+  const updateProgress = () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+    const percent = Math.min(100, (audio.currentTime / audio.duration) * 100);
+    progressFill.style.width = `${percent}%`;
+    progressBar.setAttribute("aria-valuenow", String(Math.round(percent)));
+    if (timeCurrent) timeCurrent.textContent = formatSeconds(audio.currentTime);
+  };
+
+  const updateDuration = () => {
+    if (timeTotal) timeTotal.textContent = formatSeconds(audio.duration);
+  };
+
+  const loadTrack = (index, autoplay = false) => {
+    if (playlist.length === 0) {
+      setStatus("Música pendiente · agrega tu MP3 en assets/audio/", true);
+      return;
+    }
+
+    trackIndex = (index + playlist.length) % playlist.length;
+    const track = playlist[trackIndex];
+
+    applyTrackUI();
+    audioError = false;
+    sourceLoaded = true;
+    resetProgress();
+    setStatus("Cargando canción...");
+
+    audio.src = track.src;
+    audio.load();
+
+    if (autoplay) {
+      audio.play().catch(() => {
+        handleAudioError();
+      });
+    }
+  };
+
+  const togglePlay = async () => {
+    if (playlist.length === 0) {
+      showToast("Agrega tu canción en assets/audio/ y configúrala en script.js.");
+      return;
+    }
+
+    if (audio.paused) {
+      /* La primera reproducción carga el archivo recién en ese momento,
+         para no mostrar errores si todavía no has agregado tu MP3. */
+      if (!sourceLoaded) loadTrack(trackIndex);
+
+      try {
+        await audio.play();
+      } catch (error) {
+        handleAudioError();
+      }
+    } else {
+      audio.pause();
+    }
+  };
+
+  const changeTrack = (direction) => {
+    if (playlist.length === 0) return;
+
+    const wasPlaying = !audio.paused;
+    const nextIndex =
+      (trackIndex + direction + playlist.length) % playlist.length;
+
+    if (sourceLoaded || wasPlaying) {
+      loadTrack(nextIndex, wasPlaying);
+    } else {
+      trackIndex = nextIndex;
+      applyTrackUI();
+      resetProgress();
+    }
+  };
+
+  /* Eventos del audio real */
+  audio.addEventListener("loadedmetadata", () => {
+    audioError = false;
+    updateDuration();
+    if (audio.paused) setStatus("Canción lista · presiona play");
+  });
+
+  audio.addEventListener("durationchange", updateDuration);
+  audio.addEventListener("timeupdate", updateProgress);
+
+  audio.addEventListener("play", () => {
+    audioError = false;
+    sourceLoaded = true;
+    setPlayingState(true);
+    setStatus("Reproduciendo...");
+  });
+
+  audio.addEventListener("pause", () => {
+    setPlayingState(false);
+    updateStatusForPause();
+  });
+
+  audio.addEventListener("ended", () => {
+    loadTrack(trackIndex + 1, true);
+  });
+
+  audio.addEventListener("error", handleAudioError);
+
+  /* Controles */
+  playBtn.addEventListener("click", togglePlay);
+  if (miniPlayer) miniPlayer.addEventListener("click", togglePlay);
+  if (prevBtn) prevBtn.addEventListener("click", () => changeTrack(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => changeTrack(1));
+
+  if (likeBtn) {
+    likeBtn.addEventListener("click", () => {
+      isLiked = !isLiked;
+      likeBtn.classList.toggle("is-liked", isLiked);
+      likeBtn.setAttribute("aria-pressed", String(isLiked));
+      likeBtn.setAttribute(
+        "aria-label",
+        isLiked ? "Quitar me encanta" : "Me encanta esta canción"
+      );
+
+      if (isLiked) {
+        showToast("¡También es una de mis favoritas!");
+      }
+    });
+  }
+
+  /* Buscar dentro de la canción */
+  const seekToClick = (event) => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+    const rect = progressBar.getBoundingClientRect();
+    const clientX = event.clientX;
+    const percentage = Math.min(
+      1,
+      Math.max(0, (clientX - rect.left) / rect.width)
+    );
+
+    audio.currentTime = percentage * audio.duration;
+    updateProgress();
+  };
+
+  progressBar.addEventListener("click", seekToClick);
+
+  progressBar.addEventListener("keydown", (event) => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+    const step = 5;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      audio.currentTime = Math.max(0, audio.currentTime - step);
+    }
+  });
+
+  /* Estado inicial: mostramos el título de la canción sin descargar el
+     audio todavía. El navegador no permite autoplay con sonido, así que
+     la música comienza cuando la persona presiona play. */
+  if (playlist.length === 0) {
+    setStatus("Música pendiente · agrega tu MP3 en assets/audio/", true);
+  } else {
+    applyTrackUI();
+  }
+}
+
+/* ============================================================
+   7. PÉTALOS DECORATIVOS
+   ============================================================ */
+function initPetals() {
+  if (!CONFIG.petals) return;
+
+  const layer = document.getElementById("petals");
+  if (!layer) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReducedMotion) return;
+
+  const colors = ["#d99aa8", "#e7c9cc", "#e7d4ae", "#c77d90", "#f2d5da"];
+  const amount = window.innerWidth < 640 ? 9 : 18;
+
+  const fragment = document.createDocumentFragment();
+
+  for (let index = 0; index < amount; index += 1) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.setProperty("--x", `${Math.random() * 100}vw`);
+    petal.style.setProperty("--size", `${7 + Math.random() * 9}px`);
+    petal.style.setProperty("--duration", `${16 + Math.random() * 16}s`);
+    petal.style.setProperty("--delay", `${-Math.random() * 30}s`);
+    petal.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+    petal.style.setProperty("--opacity", `${0.22 + Math.random() * 0.3}`);
+    petal.style.setProperty(
+      "--petal-color",
+      colors[Math.floor(Math.random() * colors.length)]
+    );
+    fragment.append(petal);
+  }
+
+  layer.append(fragment);
+}
+
+/* ============================================================
+   8. ANIMACIONES AL HACER SCROLL
+   ============================================================ */
+function initRevealAnimations() {
+  const elements = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  elements.forEach((element) => observer.observe(element));
+}
+
+/* ============================================================
+   9. BARRA DE PROGRESO Y REPRODUCTOR FLOTANTE
+   ============================================================ */
+function initScrollUI() {
+  const progress = document.getElementById("scrollProgress");
+  const miniPlayer = document.getElementById("miniPlayer");
+  const hero = document.getElementById("inicio");
+  const closing = document.getElementById("fotos");
+
+  const updateMiniPlayer = () => {
+    if (!miniPlayer) return;
+
+    const threshold = hero ? hero.offsetHeight * 0.7 : 500;
+    const closingRect = closing ? closing.getBoundingClientRect() : null;
+    const closingInView = closingRect
+      ? closingRect.top < window.innerHeight * 0.85
+      : false;
+
+    const shouldShow = window.scrollY > threshold && !closingInView;
+    miniPlayer.classList.toggle("is-visible", shouldShow);
+  };
+
+  const updateScrollProgress = () => {
+    if (progress) {
+      const documentHeight = document.documentElement.scrollHeight;
+      const maxScroll = documentHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      const safeRatio = Math.min(1, Math.max(0, ratio));
+      progress.style.transform = `scaleX(${safeRatio})`;
+    }
+    updateMiniPlayer();
+  };
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateScrollProgress();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+}
+
+/* ============================================================
+   10. UTILIDADES
+   ============================================================ */
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 4000);
+}
+
+/* Si una imagen no existe, mostramos un marcador local en lugar de
+   un ícono roto. Así puedes agregar/quitar fotos sin romper el diseño. */
+document.addEventListener(
+  "error",
+  (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+
+    const source = image.currentSrc || image.src;
+    const fallback =
+      image.dataset.fallback ||
+      (source.includes("/qr/")
+        ? "./assets/qr/qr-placeholder.svg"
+        : "./assets/fotos/placeholder.svg");
+
+    if (image.dataset.fallbackApplied === "true") return;
+    if (source.endsWith("placeholder.svg")) return;
+
+    image.dataset.fallbackApplied = "true";
+    image.src = fallback;
+  },
+  true
+);
+
+/* ============================================================
+   INICIO
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  renderEventDate();
+  initCountdown();
+  renderGallery();
+  initMusicPlayer();
+  initPetals();
+  initRevealAnimations();
+  initScrollUI();
+
+  const footerYear = document.getElementById("footerYear");
+  if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+});

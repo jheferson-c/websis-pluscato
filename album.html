@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carpeta compartida Recuerdos 15 años: sube tus fotos y videos del evento.">
+  <meta name="theme-color" content="#fdf8f4">
+  <title>Recuerdos 15 años</title>
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Reutiliza la paleta, tipografías y botones de la invitación -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <style>
+    /* ============================================================
+       PÁGINA DE LA CARPETA COMPARTIDA
+       ✏️ Si cambias de carpeta de Drive, actualiza el enlace en:
+          - el iframe (abajo)
+          - el botón "Subir fotos y videos"
+          - el enlace "ábrela directamente aquí"
+       ============================================================ */
+
+    .album-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(249, 232, 235, 0.9), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(231, 212, 174, 0.35), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(242, 213, 218, 0.75), transparent 55%),
+        var(--cream);
+    }
+
+    .album-top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 0.9rem 0;
+      background: rgba(253, 248, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 164, 106, 0.3);
+    }
+
+    .album-top__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .album-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--rose-deep);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .album-back:hover {
+      color: var(--gold-deep);
+      transform: translateX(-3px);
+    }
+
+    .album-brand {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--rose-deep);
+    }
+
+    .album-main {
+      flex: 1;
+      padding: clamp(2rem, 6vw, 4rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    }
+
+    .album-head {
+      max-width: 720px;
+      margin: 0 auto clamp(1.6rem, 3vw, 2.4rem);
+      text-align: center;
+    }
+
+    .album-head .script-title {
+      margin-bottom: 0.5rem;
+    }
+
+    .album-sub {
+      margin: 0 auto;
+      max-width: 560px;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .album-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .album-frame {
+      position: relative;
+      height: clamp(430px, 62vh, 720px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(201, 164, 106, 0.55);
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+    }
+
+    .album-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .album-note {
+      margin: 1rem auto 0;
+      max-width: 640px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .album-note a {
+      color: var(--rose-deep);
+      font-weight: 600;
+    }
+
+    .album-bottom {
+      padding: 0 0 clamp(2.5rem, 6vw, 4rem);
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .album-top__inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .album-brand {
+        display: none;
+      }
+
+      .album-frame {
+        height: 58vh;
+        min-height: 380px;
+        border-radius: var(--radius-md);
+      }
+    }
+  </style>
+</head>
+<body class="album-page">
+
+  <header class="album-top">
+    <div class="wrap album-top__inner">
+      <!-- ✏️ Enlace para regresar a la invitación -->
+      <a class="album-back" href="./index.html#fotos">
+        <span aria-hidden="true">←</span> Volver a la invitación
+      </a>
+      <span class="album-brand">Mis 15 Años</span>
+    </div>
+  </header>
+
+  <main class="album-main">
+    <div class="wrap">
+      <div class="album-head">
+        <p class="eyebrow">Álbum compartido</p>
+        <h1 class="script-title">Recuerdos 15 años</h1>
+        <p class="album-sub">
+          Sube aquí tus fotos y videos de la noche. Todo lo que compartas quedará
+          guardado en esta misma carpeta para que la quinceañera pueda revivirlo.
+        </p>
+      </div>
+
+      <div class="album-actions">
+        <!-- ✏️ ENLACE DE LA CARPETA (para subir fotos) -->
+        <a class="btn btn--primary" href="https://drive.google.com/drive/folders/1laywQWIEJGBqlwdjHpE05wNmiaLl7i--?usp=sharing" target="_blank" rel="noopener noreferrer">
+          Subir fotos y videos
+        </a>
+        <!-- ✏️ Mismo enlace, para abrir la carpeta completa -->
+        <a class="btn btn--ghost" href="https://drive.google.com/drive/folders/1laywQWIEJGBqlwdjHpE05wNmiaLl7i--?usp=sharing" target="_blank" rel="noopener noreferrer">
+          Abrir en Google Drive
+        </a>
+      </div>
+
+      <!-- Vista de solo lectura de la carpeta. Para subir, usa el botón de arriba. -->
+      <div class="album-frame">
+        <iframe
+          src="https://drive.google.com/embeddedfolderview?id=1laywQWIEJGBqlwdjHpE05wNmiaLl7i--"
+          title="Contenido de la carpeta Recuerdos 15 años"
+          loading="lazy"
+          allowfullscreen></iframe>
+      </div>
+
+      <p class="album-note">
+        Si la carpeta no aparece aquí, es posible que necesites iniciar sesión con
+        tu cuenta de Google.
+        <a href="https://drive.google.com/drive/folders/1laywQWIEJGBqlwdjHpE05wNmiaLl7i--?usp=sharing" target="_blank" rel="noopener noreferrer">Ábrela directamente aquí</a>.
+      </p>
+    </div>
+  </main>
+
+  <div class="album-bottom">
+    <!-- ✏️ Botón para regresar a la invitación -->
+    <a class="btn btn--primary" href="./index.html#fotos">
+      <span aria-hidden="true">←</span> Volver a la invitación
+    </a>
+  </div>
+
+</body>
+</html>

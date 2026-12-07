@@ -1,0 +1,21 @@
+# Archivos de audio
+
+Coloca aquí tu canción en formato MP3.
+
+Ejemplo:
+
+```
+assets/audio/cancion.mp3
+```
+
+Después abre `script.js` y actualiza `CONFIG.playlist` con el título y la ruta:
+
+```js
+{
+  title: "Nombre de la canción - Artista",
+  hint: "Un pedacito de mí para acompañar este momento.",
+  src: "./assets/audio/cancion.mp3",
+}
+```
+
+Puedes agregar varias canciones copiando el bloque dentro del arreglo `playlist`.
