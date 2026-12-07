@@ -31,11 +31,11 @@
        ✨ INVITACIÓN DE 15 AÑOS — GUÍA RÁPIDA DE EDICIÓN ✨
 
        · NOMBRE, TEXTOS y TÍTULOS ....... este archivo (busca el emoji ✏️)
-       · FECHA y HORA del evento ....... script.js → EVENT_DATE
+       · FECHA y HORA del evento ....... script.js → CONFIG.eventDate
        · LUGAR y DIRECCIÓN ............. este archivo, sección "evento"
        · FOTOS ......................... reemplaza los archivos en assets/fotos/
-       · CANCIÓN ....................... coloca tu MP3 en assets/audio/
-                                          y edítala en script.js → playlist
+       · CANCIÓN ....................... script.js → CONFIG.playlist
+                                          (enlace de YouTube o MP3 en assets/audio/)
        · CÓDIGO QR ..................... reemplaza assets/qr/qr-fotos.png
        · ENLACES (Maps / Drive) ........ este archivo, busca "https://"
        ============================================================ -->
@@ -185,14 +185,19 @@
        2. REPRODUCTOR + BIENVENIDA
        ✏️ CAMBIA: el título de la canción y el mensaje de bienvenida.
        La canción real se configura en script.js → CONFIG.playlist
-       y el archivo MP3 va en assets/audio/
+       (enlace de YouTube o archivo MP3 en assets/audio/).
        ============================================================ -->
   <section class="section music" id="musica">
     <div class="wrap music__grid">
 
       <div class="player reveal" id="player">
         <div class="player__art">
-          <img src="./assets/fotos/portada.svg" alt="Portada de la canción" width="600" height="600">
+          <div class="player__video">
+            <!-- El video de YouTube se carga aquí; la imagen es el respaldo. -->
+            <div id="ytPlayer">
+              <img src="./assets/fotos/portada.svg" alt="Portada de la canción" width="600" height="600">
+            </div>
+          </div>
           <span class="player__art-ring" aria-hidden="true"></span>
         </div>
 
@@ -200,8 +205,8 @@
           <p class="eyebrow">Dale play a mi canción favorita</p>
 
           <!-- ✏️ TÍTULO DE LA CANCIÓN (también se actualiza desde script.js) -->
-          <h2 class="player__song" id="songTitle">[Nombre de la canción - Artista]</h2>
-          <p class="player__hint" id="songHint">Un pedacito de mí para acompañar este momento.</p>
+          <h2 class="player__song" id="songTitle">Quinceañera — Thalía</h2>
+          <p class="player__hint" id="songHint">Un clásico para acompañar esta noche.</p>
 
           <div class="player__progress" id="progressBar" role="slider" tabindex="0"
                aria-label="Avanzar o retroceder la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -304,7 +309,7 @@
 
   <!-- ============================================================
        4. CUENTA REGRESIVA
-       ⚠️ La fecha y hora se cambian en script.js → EVENT_DATE
+       ⚠️ La fecha y hora se cambian en script.js → CONFIG.eventDate
           (formato: "AAAA-MM-DDTHH:MM:SS").
        ✏️ CAMBIA aquí: la foto de transición y el mensaje final.
        ============================================================ -->

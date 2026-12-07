@@ -1,14 +1,14 @@
 # Archivos de audio
 
-Coloca aquí tu canción en formato MP3.
+La invitación usa por defecto un video de YouTube, así que esta carpeta
+puede quedar vacía.
 
-Ejemplo:
+Si prefieres usar un MP3 local:
 
-```
-assets/audio/cancion.mp3
-```
+1. Copia tu canción aquí, por ejemplo:
+   assets/audio/cancion.mp3
 
-Después abre `script.js` y actualiza `CONFIG.playlist` con el título y la ruta:
+2. Abre `script.js` y cambia la canción en `CONFIG.playlist`:
 
 ```js
 {
@@ -18,4 +18,4 @@ Después abre `script.js` y actualiza `CONFIG.playlist` con el título y la ruta
 }
 ```
 
-Puedes agregar varias canciones copiando el bloque dentro del arreglo `playlist`.
+No mezcles canciones de YouTube con MP3 en la misma lista.

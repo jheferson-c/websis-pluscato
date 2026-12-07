@@ -43,7 +43,7 @@ También incluye diseño responsive, animaciones suaves, pétalos decorativos, b
 │   ├── qr/
 │   │   ├── qr-fotos.png    ← QR real de la carpeta Recuerdos 15 años
 │   │   └── qr-placeholder.svg
-│   └── audio/              ← coloca aquí tus archivos MP3
+│   └── audio/              ← opcional: tus archivos MP3
 │       └── LEEME.txt
 ├── .gitignore
 ├── .nojekyll
@@ -141,13 +141,28 @@ gallery: [
 
 ## 5. Agregar la canción
 
-1. Copia tu archivo MP3 en `assets/audio/` (por ejemplo `cancion.mp3`).
-2. Abre `script.js` y edita `CONFIG.playlist`:
+La invitación ya usa **“Quinceañera” de Thalía** desde YouTube. El reproductor toma el video y la música empieza al presionar **play**.
+
+Para cambiarla, abre `script.js` y edita `CONFIG.playlist`:
 
 ```js
 playlist: [
   {
-    title: "Perfect - Ed Sheeran",
+    title: "Quinceañera — Thalía",
+    hint: "Un clásico para acompañar esta noche.",
+    youtubeId: "xpl5zrWpwOs",
+  },
+],
+```
+
+El `youtubeId` es la parte final del enlace: en `https://youtu.be/xpl5zrWpwOs`, el ID es **`xpl5zrWpwOs`**.
+
+También puedes usar un MP3 local en lugar de YouTube:
+
+```js
+playlist: [
+  {
+    title: "Nombre de la canción - Artista",
     hint: "Un pedacito de mí para acompañar este momento.",
     src: "./assets/audio/cancion.mp3",
   },
@@ -156,7 +171,7 @@ playlist: [
 
 Puedes agregar más canciones copiando el bloque. Los botones anterior/siguiente recorren la lista.
 
-> Si todavía no hay MP3, el reproductor muestra un aviso claro en lugar de romperse.
+> No mezcles canciones de YouTube con MP3 en la misma lista: usa un solo tipo.
 > Los navegadores no permiten autoplay con sonido: la música inicia cuando la persona presiona play.
 
 ---
@@ -256,7 +271,7 @@ Después activa Pages como se indica arriba (Settings → Pages → Deploy from 
 | Problema | Solución |
 | --- | --- |
 | Una foto no aparece | Revisa que el nombre y la extensión coincidan exactamente (GitHub distingue mayúsculas de minúsculas). |
-| La música no suena | Confirma que el MP3 esté en `assets/audio/` y que la ruta en `CONFIG.playlist` sea correcta. |
+| La música no suena | Confirma que el `youtubeId` en `CONFIG.playlist` sea correcto y que el video permita reproducción incrustada. Si usas MP3, revisa que el archivo esté en `assets/audio/`. |
 | El contador muestra la fecha pendiente | Revisa el formato de `eventDate` en `script.js`. |
 | Los enlaces de Maps/Drive no llevan a nada | Reemplaza los `href` de ejemplo en `index.html`. |
 | Los cambios no se ven en GitHub Pages | Espera 1–2 minutos, recarga con `Ctrl + F5` y revisa que hayas hecho commit/push. |

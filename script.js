@@ -34,19 +34,20 @@ const CONFIG = {
 
   /* ---------------------------------------------------------
      ✏️ CANCIÓN(ES)
-     · Coloca tu archivo MP3 dentro de assets/audio/
-     · Cambia "src" por la ruta del archivo.
+     · Opción 1 (recomendada): usa un video de YouTube.
+       Copia solo el ID del enlace: youtu.be/ID o watch?v=ID.
+       Ejemplo: https://youtu.be/xpl5zrWpwOs  →  youtubeId: "xpl5zrWpwOs"
+     · Opción 2: coloca un MP3 en assets/audio/ y usa "src".
+       No mezcles YouTube y MP3 en la misma lista.
      · Puedes agregar varias canciones separadas por comas.
-     · Si todavía no tienes MP3, deja el arreglo con esta canción
-       de ejemplo: el reproductor mostrará un aviso claro.
      --------------------------------------------------------- */
   playlist: [
     {
-      title: "[Nombre de la canción - Artista]",
-      hint: "Un pedacito de mí para acompañar este momento.",
-      src: "./assets/audio/cancion.mp3",
+      title: "Quinceañera — Thalía",
+      hint: "Un clásico para acompañar esta noche.",
+      youtubeId: "xpl5zrWpwOs",
     },
-    // Ejemplo de una segunda canción (descomenta y edita):
+    // Ejemplo con un MP3 local (descomenta y edita):
     // {
     //   title: "Otra canción - Artista",
     //   hint: "Otro recuerdo hecho música.",
@@ -337,17 +338,26 @@ function initMusicPlayer() {
 
   if (!player || !playBtn || !progressBar || !progressFill) return;
 
-  const playlist = Array.isArray(CONFIG.playlist)
-    ? CONFIG.playlist.filter((track) => track && track.title && track.src)
+  const configuredTracks = Array.isArray(CONFIG.playlist)
+    ? CONFIG.playlist.filter((track) => track && track.title)
     : [];
+  const useYouTube =
+    configuredTracks.length > 0 && Boolean(configuredTracks[0].youtubeId);
+  const playlist = configuredTracks.filter((track) =>
+    useYouTube ? Boolean(track.youtubeId) : Boolean(track.src)
+  );
 
-  const audio = new Audio();
-  audio.preload = "metadata";
+  const audio = useYouTube ? null : new Audio();
+  if (audio) audio.preload = "metadata";
 
   let trackIndex = 0;
   let audioError = false;
   let sourceLoaded = false;
   let isLiked = false;
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingPlay = false;
+  let progressTimer = null;
 
   const setStatus = (text, isError = false) => {
     if (statusText) statusText.textContent = text;
@@ -375,16 +385,23 @@ function initMusicPlayer() {
     return `${minutes}:${String(remaining).padStart(2, "0")}`;
   };
 
-  const updateStatusForPause = () => {
-    if (!audioError) setStatus("En pausa");
+  const stopProgressTimer = () => {
+    if (progressTimer) {
+      window.clearInterval(progressTimer);
+      progressTimer = null;
+    }
   };
 
-  const handleAudioError = () => {
+  const handleMediaError = () => {
     audioError = true;
     sourceLoaded = false;
+    ytReady = false;
+    stopProgressTimer();
     setPlayingState(false);
     setStatus(
-      "Música no disponible · agrega tu MP3 en assets/audio/",
+      useYouTube
+        ? "No se pudo reproducir el video · revisa el enlace en script.js"
+        : "Música no disponible · agrega tu MP3 en assets/audio/",
       true
     );
   };
@@ -408,22 +425,152 @@ function initMusicPlayer() {
     if (miniPlayer) miniPlayer.title = track.title;
   };
 
-  const updateProgress = () => {
-    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+  const getDuration = () => {
+    if (useYouTube) {
+      return ytReady && typeof ytPlayer.getDuration === "function"
+        ? ytPlayer.getDuration()
+        : 0;
+    }
+    return audio.duration;
+  };
 
-    const percent = Math.min(100, (audio.currentTime / audio.duration) * 100);
+  const getCurrentTime = () => {
+    if (useYouTube) {
+      return ytReady && typeof ytPlayer.getCurrentTime === "function"
+        ? ytPlayer.getCurrentTime()
+        : 0;
+    }
+    return audio.currentTime;
+  };
+
+  const updateProgress = () => {
+    const duration = getDuration();
+    const current = getCurrentTime();
+
+    if (!Number.isFinite(duration) || duration <= 0) return;
+
+    const percent = Math.min(100, Math.max(0, (current / duration) * 100));
     progressFill.style.width = `${percent}%`;
     progressBar.setAttribute("aria-valuenow", String(Math.round(percent)));
-    if (timeCurrent) timeCurrent.textContent = formatSeconds(audio.currentTime);
+    if (timeCurrent) timeCurrent.textContent = formatSeconds(current);
   };
 
   const updateDuration = () => {
-    if (timeTotal) timeTotal.textContent = formatSeconds(audio.duration);
+    if (timeTotal) timeTotal.textContent = formatSeconds(getDuration());
+  };
+
+  const startProgressTimer = () => {
+    if (!useYouTube || progressTimer) return;
+    progressTimer = window.setInterval(updateProgress, 500);
+  };
+
+  const ensureYouTubeAPI = () => {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+
+    return new Promise((resolve, reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof previous === "function") previous();
+        resolve(window.YT);
+      };
+
+      if (!document.querySelector('script[data-youtube-api="true"]')) {
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.dataset.youtubeApi = "true";
+        script.onerror = () => reject(new Error("No se pudo cargar YouTube."));
+        document.head.append(script);
+      }
+    });
+  };
+
+  const createYouTubePlayer = async () => {
+    setStatus("Cargando canción...");
+    const readyTimer = window.setTimeout(() => {
+      if (!ytReady) handleMediaError();
+    }, 12000);
+
+    try {
+      await ensureYouTubeAPI();
+      const track = playlist[trackIndex];
+      if (!track) return;
+
+      ytPlayer = new window.YT.Player("ytPlayer", {
+        videoId: track.youtubeId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+        },
+        events: {
+          onReady: () => {
+            window.clearTimeout(readyTimer);
+            ytReady = true;
+            sourceLoaded = true;
+            updateDuration();
+            setStatus("Canción lista · presiona play");
+
+            if (pendingPlay) {
+              pendingPlay = false;
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            const states = window.YT.PlayerState;
+
+            if (event.data === states.PLAYING) {
+              audioError = false;
+              sourceLoaded = true;
+              setPlayingState(true);
+              setStatus("Reproduciendo...");
+              updateDuration();
+              startProgressTimer();
+            } else if (event.data === states.PAUSED) {
+              setPlayingState(false);
+              setStatus("En pausa");
+              stopProgressTimer();
+              updateProgress();
+            } else if (event.data === states.BUFFERING) {
+              setStatus("Cargando canción...");
+            } else if (event.data === states.ENDED) {
+              setPlayingState(false);
+              stopProgressTimer();
+              resetProgress();
+
+              if (playlist.length > 1) {
+                changeTrack(1);
+              } else {
+                ytPlayer.seekTo(0, true);
+                setStatus("Canción terminada · presiona play");
+              }
+            }
+          },
+          onError: () => {
+            window.clearTimeout(readyTimer);
+            handleMediaError();
+          },
+        },
+      });
+    } catch (error) {
+      window.clearTimeout(readyTimer);
+      ytReady = false;
+      handleMediaError();
+    }
   };
 
   const loadTrack = (index, autoplay = false) => {
     if (playlist.length === 0) {
-      setStatus("Música pendiente · agrega tu MP3 en assets/audio/", true);
+      setStatus(
+        useYouTube
+          ? "Música pendiente · configura el enlace en script.js"
+          : "Música pendiente · agrega tu MP3 en assets/audio/",
+        true
+      );
       return;
     }
 
@@ -432,23 +579,57 @@ function initMusicPlayer() {
 
     applyTrackUI();
     audioError = false;
-    sourceLoaded = true;
     resetProgress();
+
+    if (useYouTube) {
+      if (!ytReady) {
+        pendingPlay = pendingPlay || autoplay;
+        return;
+      }
+
+      setStatus("Cargando canción...");
+      if (autoplay) {
+        ytPlayer.loadVideoById(track.youtubeId);
+      } else {
+        ytPlayer.cueVideoById(track.youtubeId);
+        setStatus("Canción lista · presiona play");
+      }
+      return;
+    }
+
+    sourceLoaded = true;
     setStatus("Cargando canción...");
 
     audio.src = track.src;
     audio.load();
 
     if (autoplay) {
-      audio.play().catch(() => {
-        handleAudioError();
-      });
+      audio.play().catch(handleMediaError);
     }
   };
 
   const togglePlay = async () => {
     if (playlist.length === 0) {
-      showToast("Agrega tu canción en assets/audio/ y configúrala en script.js.");
+      showToast(
+        useYouTube
+          ? "Configura el enlace de YouTube en script.js."
+          : "Agrega tu canción en assets/audio/ y configúrala en script.js."
+      );
+      return;
+    }
+
+    if (useYouTube) {
+      if (!ytReady) {
+        pendingPlay = true;
+        setStatus("Cargando canción...");
+        return;
+      }
+
+      if (ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
       return;
     }
 
@@ -460,7 +641,7 @@ function initMusicPlayer() {
       try {
         await audio.play();
       } catch (error) {
-        handleAudioError();
+        handleMediaError();
       }
     } else {
       audio.pause();
@@ -470,46 +651,44 @@ function initMusicPlayer() {
   const changeTrack = (direction) => {
     if (playlist.length === 0) return;
 
-    const wasPlaying = !audio.paused;
+    const wasPlaying = useYouTube
+      ? ytReady && ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING
+      : !audio.paused;
     const nextIndex =
       (trackIndex + direction + playlist.length) % playlist.length;
 
-    if (sourceLoaded || wasPlaying) {
-      loadTrack(nextIndex, wasPlaying);
-    } else {
-      trackIndex = nextIndex;
-      applyTrackUI();
-      resetProgress();
-    }
+    loadTrack(nextIndex, wasPlaying);
   };
 
-  /* Eventos del audio real */
-  audio.addEventListener("loadedmetadata", () => {
-    audioError = false;
-    updateDuration();
-    if (audio.paused) setStatus("Canción lista · presiona play");
-  });
+  /* Eventos del audio local (solo cuando la canción es un MP3) */
+  if (audio) {
+    audio.addEventListener("loadedmetadata", () => {
+      audioError = false;
+      updateDuration();
+      if (audio.paused) setStatus("Canción lista · presiona play");
+    });
 
-  audio.addEventListener("durationchange", updateDuration);
-  audio.addEventListener("timeupdate", updateProgress);
+    audio.addEventListener("durationchange", updateDuration);
+    audio.addEventListener("timeupdate", updateProgress);
 
-  audio.addEventListener("play", () => {
-    audioError = false;
-    sourceLoaded = true;
-    setPlayingState(true);
-    setStatus("Reproduciendo...");
-  });
+    audio.addEventListener("play", () => {
+      audioError = false;
+      sourceLoaded = true;
+      setPlayingState(true);
+      setStatus("Reproduciendo...");
+    });
 
-  audio.addEventListener("pause", () => {
-    setPlayingState(false);
-    updateStatusForPause();
-  });
+    audio.addEventListener("pause", () => {
+      setPlayingState(false);
+      if (!audioError) setStatus("En pausa");
+    });
 
-  audio.addEventListener("ended", () => {
-    loadTrack(trackIndex + 1, true);
-  });
+    audio.addEventListener("ended", () => {
+      loadTrack(trackIndex + 1, true);
+    });
 
-  audio.addEventListener("error", handleAudioError);
+    audio.addEventListener("error", handleMediaError);
+  }
 
   /* Controles */
   playBtn.addEventListener("click", togglePlay);
@@ -534,8 +713,19 @@ function initMusicPlayer() {
   }
 
   /* Buscar dentro de la canción */
+  const seekTo = (seconds) => {
+    if (useYouTube) {
+      if (!ytReady) return;
+      ytPlayer.seekTo(seconds, true);
+    } else {
+      audio.currentTime = seconds;
+    }
+    updateProgress();
+  };
+
   const seekToClick = (event) => {
-    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const duration = getDuration();
+    if (!Number.isFinite(duration) || duration <= 0) return;
 
     const rect = progressBar.getBoundingClientRect();
     const clientX = event.clientX;
@@ -544,32 +734,38 @@ function initMusicPlayer() {
       Math.max(0, (clientX - rect.left) / rect.width)
     );
 
-    audio.currentTime = percentage * audio.duration;
-    updateProgress();
+    seekTo(percentage * duration);
   };
 
   progressBar.addEventListener("click", seekToClick);
 
   progressBar.addEventListener("keydown", (event) => {
-    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const duration = getDuration();
+    if (!Number.isFinite(duration) || duration <= 0) return;
 
     const step = 5;
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
+      seekTo(Math.min(duration, getCurrentTime() + step));
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      audio.currentTime = Math.max(0, audio.currentTime - step);
+      seekTo(Math.max(0, getCurrentTime() - step));
     }
   });
 
-  /* Estado inicial: mostramos el título de la canción sin descargar el
-     audio todavía. El navegador no permite autoplay con sonido, así que
-     la música comienza cuando la persona presiona play. */
+  /* Estado inicial: mostramos el título sin reproducir nada todavía.
+     El navegador no permite autoplay con sonido, así que la música
+     comienza cuando la persona presiona play. */
   if (playlist.length === 0) {
-    setStatus("Música pendiente · agrega tu MP3 en assets/audio/", true);
+    setStatus(
+      useYouTube
+        ? "Música pendiente · configura el enlace en script.js"
+        : "Música pendiente · agrega tu MP3 en assets/audio/",
+      true
+    );
   } else {
     applyTrackUI();
+    if (useYouTube) createYouTubePlayer();
   }
 }
 
