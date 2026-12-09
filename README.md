@@ -3,7 +3,7 @@
 Invitación web interactiva de 15 años, hecha **solo con HTML, CSS y JavaScript vanilla**.
 No usa frameworks, backend ni servicios de pago, y está lista para publicarse gratis en **GitHub Pages**.
 
-**Evento:** sábado 26 de diciembre de 2026, 16:00 · Salón de Eventos "Independiente" · Cala Cala, Cochabamba.
+**Evento:** sábado 26 de diciembre de 2026, 16:00 pm · Salón de Eventos "Independiente" · Calle Inarracay, Sipe Sipe (ref. Plaza 30 de Abril).
 
 ---
 
@@ -77,7 +77,7 @@ eventDate: "2026-12-26T16:00:00",
 ```
 
 Formato: `"AAAA-MM-DDTHH:MM:SS"` en hora local, 24 horas.
-Ejemplo: `"2026-12-26T16:00:00"` = 26 de diciembre de 2026, 4:00 p.m.
+Ejemplo: `"2026-12-26T16:00:00"` = 26 de diciembre de 2026, 16:00 pm.
 
 Ese único valor actualiza la portada, las tarjetas de fecha/hora y la cuenta regresiva.
 

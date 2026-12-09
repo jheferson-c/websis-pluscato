@@ -27,7 +27,7 @@ const CONFIG = {
   /* ---------------------------------------------------------
      ✏️ FECHA Y HORA DEL EVENTO
      Formato: "AAAA-MM-DDTHH:MM:SS" en hora local (24 h).
-     Ejemplo: "2026-12-26T16:00:00" = 26 de diciembre de 2026, 4:00 p.m.
+     Ejemplo: "2026-12-26T16:00:00" = 26 de diciembre de 2026, 16:00 pm.
      Este valor actualiza la portada, las tarjetas y el contador.
      --------------------------------------------------------- */
   eventDate: "2026-12-26T16:00:00",
@@ -101,11 +101,9 @@ function formatEventDate(date) {
 }
 
 function formatEventTime(date) {
-  return new Intl.DateTimeFormat("es-MX", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  }).format(date);
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes} pm`;
 }
 
 function renderEventDate() {
