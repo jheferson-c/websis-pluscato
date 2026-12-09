@@ -11,6 +11,7 @@ No usa frameworks, backend ni servicios de pago, y está lista para publicarse g
 
 | Sección | Contenido |
 | --- | --- |
+| Carta de bienvenida | Carta “Mis Quince Años” con pétalos y nubes rosadas antes de entrar |
 | Portada | Foto principal, “Mis 15 Años”, nombre, fecha y hora |
 | Música + bienvenida | Reproductor con play/pausa, anterior, siguiente, corazón y mensaje |
 | Mis Padres | Foto familiar, nombres y agradecimiento |
@@ -65,6 +66,8 @@ Abre `index.html` y busca el emoji **✏️**. Ahí están marcados todos los te
 - Enlace de Google Maps y enlace del álbum de fotos.
 
 La **fecha y la hora** no se escriben en el HTML: se cambian en `script.js` (ver punto 2).
+
+La **carta de bienvenida** (“Mis Quince Años”) aparece antes de la invitación. Se activa o desactiva en `script.js` → `CONFIG.intro` (`true` para mostrarla, `false` para entrar directo).
 
 ---
 

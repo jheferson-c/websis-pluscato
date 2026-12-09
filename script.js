@@ -79,6 +79,10 @@ const CONFIG = {
 
   /* ✏️ Pétalos decorativos: true para mostrarlos, false para ocultarlos. */
   petals: true,
+
+  /* ✏️ Carta de bienvenida: true para mostrar "Mis Quince Años"
+     antes de la invitación; false para entrar directo. */
+  intro: true,
 };
 
 /* ============================================================
@@ -813,6 +817,103 @@ function initPetals() {
 }
 
 /* ============================================================
+   CARTA DE BIENVENIDA (INTRO)
+   ============================================================ */
+function initIntro() {
+  const intro = document.getElementById("intro");
+  if (!intro) return;
+
+  const unlockScroll = () => {
+    document.documentElement.classList.remove("intro-locked");
+  };
+
+  if (!CONFIG.intro) {
+    intro.remove();
+    unlockScroll();
+    return;
+  }
+
+  const enter = document.getElementById("introEnter");
+  const magic = document.getElementById("introMagic");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  document.documentElement.classList.add("intro-locked");
+
+  if (enter) {
+    enter.focus({ preventScroll: true });
+  }
+
+  const spawnMagic = () => {
+    if (!magic || prefersReducedMotion) return;
+
+    const petalColors = [
+      ["#fbe7ea", "#d99aa8"],
+      ["#f2d5da", "#c77d90"],
+      ["#f8e3e7", "#e7aebc"],
+      ["#e7d4ae", "#c9a46a"],
+      ["#fff2f5", "#d99aa8"],
+    ];
+    const petalCount = window.innerWidth < 640 ? 24 : 46;
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < petalCount; index += 1) {
+      const petal = document.createElement("span");
+      petal.className = "intro-petal";
+      const [colorA, colorB] = petalColors[index % petalColors.length];
+
+      petal.style.setProperty("--size", `${9 + Math.random() * 17}px`);
+      petal.style.setProperty("--top", `${-18 + Math.random() * 72}%`);
+      petal.style.setProperty("--duration", `${1.5 + Math.random() * 1.1}s`);
+      petal.style.setProperty("--delay", `${Math.random() * 0.4}s`);
+      petal.style.setProperty("--drift-y", `${85 + Math.random() * 35}vh`);
+      petal.style.setProperty("--spin", `${480 + Math.random() * 720}deg`);
+      petal.style.setProperty("--opacity", `${0.55 + Math.random() * 0.4}`);
+      petal.style.setProperty("--c1", colorA);
+      petal.style.setProperty("--c2", colorB);
+      fragment.append(petal);
+    }
+
+    const cloudCount = window.innerWidth < 640 ? 5 : 8;
+
+    for (let index = 0; index < cloudCount; index += 1) {
+      const cloud = document.createElement("span");
+      cloud.className = "intro-cloud";
+      cloud.style.setProperty("--top", `${-10 + Math.random() * 80}%`);
+      cloud.style.setProperty("--w", `${34 + Math.random() * 28}vw`);
+      cloud.style.setProperty("--h", `${14 + Math.random() * 12}vh`);
+      cloud.style.setProperty("--duration", `${2 + Math.random() * 1.2}s`);
+      cloud.style.setProperty("--delay", `${Math.random() * 0.5}s`);
+      fragment.append(cloud);
+    }
+
+    magic.append(fragment);
+  };
+
+  const openInvitation = () => {
+    intro.classList.add("is-opening");
+    spawnMagic();
+
+    const leaveDelay = prefersReducedMotion ? 200 : 2200;
+    const removeDelay = prefersReducedMotion ? 650 : 3200;
+
+    window.setTimeout(() => intro.classList.add("is-leaving"), leaveDelay);
+    window.setTimeout(() => {
+      intro.remove();
+      unlockScroll();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }, removeDelay);
+  };
+
+  if (enter) {
+    enter.addEventListener("click", openInvitation, { once: true });
+  } else {
+    intro.addEventListener("click", openInvitation, { once: true });
+  }
+}
+
+/* ============================================================
    8. ANIMACIONES AL HACER SCROLL
    ============================================================ */
 function initRevealAnimations() {
@@ -934,6 +1035,7 @@ document.addEventListener(
    INICIO
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
+  initIntro();
   renderEventDate();
   initCountdown();
   renderGallery();

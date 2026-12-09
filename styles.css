@@ -1940,3 +1940,360 @@ body.is-locked {
     transition: none;
   }
 }
+
+/* ==============================
+   13. CARTA DE BIENVENIDA (INTRO)
+   ============================== */
+html.intro-locked {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(231, 201, 206, 0.55), transparent 38%),
+    radial-gradient(circle at 84% 26%, rgba(231, 212, 174, 0.4), transparent 36%),
+    radial-gradient(circle at 50% 104%, rgba(217, 154, 168, 0.32), transparent 46%),
+    linear-gradient(165deg, #fffaf7 0%, #fbeef0 55%, #f7e1e6 100%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.72), transparent 56%);
+}
+
+/* Rosas de acuarela de fondo */
+.intro__rose {
+  position: absolute;
+  width: var(--r, 150px);
+  height: var(--r, 150px);
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  opacity: var(--o, 0.45);
+  filter: blur(1.1px);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0 6%, transparent 7%),
+    radial-gradient(circle at 50% 50%, transparent 0 20%, rgba(255, 255, 255, 0.55) 21% 24%, transparent 25%),
+    radial-gradient(circle at 50% 50%, transparent 0 36%, rgba(142, 74, 95, 0.25) 37% 40%, transparent 41%),
+    radial-gradient(circle at 50% 50%, transparent 0 53%, rgba(255, 255, 255, 0.45) 54% 57%, transparent 58%),
+    radial-gradient(circle at 34% 28%, #fdf3f5, #e8b8c3 52%, #c77d90 78%, #a85f77 100%);
+  box-shadow: inset 0 0 34px rgba(142, 74, 95, 0.28), 0 20px 40px -28px rgba(92, 47, 61, 0.5);
+}
+
+.intro__rose--1 {
+  --r: clamp(130px, 22vw, 230px);
+  --o: 0.5;
+  top: -6%;
+  left: -5%;
+  transform: rotate(-14deg);
+}
+
+.intro__rose--2 {
+  --r: clamp(150px, 26vw, 280px);
+  --o: 0.38;
+  bottom: -9%;
+  right: -7%;
+  transform: rotate(12deg);
+}
+
+.intro__rose--3 {
+  --r: clamp(80px, 13vw, 140px);
+  --o: 0.42;
+  top: 8%;
+  right: 4%;
+  transform: rotate(24deg);
+}
+
+/* Tarjeta / carta */
+.intro__card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 540px);
+  padding: clamp(2.4rem, 6vw, 3.8rem) clamp(1.5rem, 5.5vw, 3.2rem) clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  border-radius: 30px;
+  border: 1px solid rgba(201, 164, 106, 0.55);
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.97) 0%, rgba(255, 249, 246, 0.94) 100%);
+  box-shadow:
+    0 50px 90px -45px rgba(92, 47, 61, 0.6),
+    inset 0 0 60px rgba(249, 232, 235, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  animation: introCardIn 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.intro__card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 164, 106, 0.35);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.intro.is-opening .intro__card {
+  animation: introCardOut 0.5s ease forwards;
+}
+
+.intro__sprig {
+  position: absolute;
+  width: 96px;
+  height: 144px;
+  color: rgba(199, 125, 144, 0.32);
+  pointer-events: none;
+}
+
+.intro__sprig--tl {
+  top: -18px;
+  left: -10px;
+  transform: rotate(18deg);
+}
+
+.intro__sprig--br {
+  bottom: -24px;
+  right: -8px;
+  transform: rotate(198deg);
+}
+
+.intro__seal {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose) 60%, var(--rose-soft));
+  box-shadow: 0 14px 30px -14px rgba(142, 74, 95, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.intro__seal svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.intro__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.intro__title {
+  margin: 0.2rem 0 0.1rem;
+  font-family: var(--font-script);
+  font-size: clamp(3.1rem, 10vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--rose-deep);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.intro__name {
+  margin: 0.35rem 0 0;
+  padding-left: 0.34em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 3.4vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.intro__date {
+  margin: 0.55rem 0 0;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.intro__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+  padding: 1rem 2.1rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+  box-shadow: 0 22px 40px -22px rgba(142, 74, 95, 0.9);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.intro__btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 50px -22px rgba(142, 74, 95, 0.95);
+}
+
+.intro__btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.intro__hint {
+  margin: 1rem 0 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Pétalos y nubes rosadas de la transición */
+.intro__magic {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-petal {
+  position: absolute;
+  top: var(--top, -10%);
+  right: -14vw;
+  width: var(--size, 16px);
+  height: calc(var(--size, 16px) * 1.2);
+  border-radius: 68% 0 68% 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 18%, transparent 55%),
+    linear-gradient(135deg, var(--c1, #f2d5da), var(--c2, #c77d90));
+  filter: blur(0.25px);
+  box-shadow: 0 8px 16px -10px rgba(92, 47, 61, 0.45);
+  will-change: transform, opacity;
+  animation: introPetalCross var(--duration, 2.4s) cubic-bezier(0.38, 0.1, 0.6, 0.9) var(--delay, 0s) forwards;
+}
+
+.intro-cloud {
+  position: absolute;
+  top: var(--top, 10%);
+  right: -45vw;
+  width: var(--w, 42vw);
+  height: var(--h, 20vh);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(242, 213, 218, 0.66) 45%, rgba(242, 213, 218, 0) 72%);
+  filter: blur(18px);
+  will-change: transform, opacity;
+  animation: introCloudCross var(--duration, 2.8s) linear var(--delay, 0s) forwards;
+}
+
+@keyframes introCardIn {
+  from { opacity: 0; transform: translateY(26px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes introCardOut {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-22px) scale(0.96); }
+}
+
+@keyframes introPetalCross {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--opacity, 0.85); }
+  85% { opacity: var(--opacity, 0.85); }
+  100% { transform: translate3d(-130vw, var(--drift-y, 110vh), 0) rotate(var(--spin, 720deg)); opacity: 0; }
+}
+
+@keyframes introCloudCross {
+  0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0; }
+  18% { opacity: 0.75; }
+  82% { opacity: 0.55; }
+  100% { transform: translate3d(-160vw, -6vh, 0) scale(1.15); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .intro__card {
+    border-radius: 24px;
+  }
+
+  .intro__title {
+    font-size: clamp(2.7rem, 14vw, 3.8rem);
+  }
+
+  .intro__rose--3 {
+    display: none;
+  }
+
+  .intro__sprig {
+    width: 74px;
+    height: 111px;
+  }
+}
+
+@media (max-height: 560px) {
+  .intro__card {
+    padding: 1.4rem 1.6rem;
+  }
+
+  .intro__seal {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.6rem;
+  }
+
+  .intro__seal svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .intro__title {
+    font-size: clamp(2.4rem, 8vh, 3rem);
+  }
+
+  .intro__eyebrow,
+  .intro__hint {
+    display: none;
+  }
+
+  .intro__btn {
+    margin-top: 1rem;
+    padding: 0.8rem 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__card {
+    animation: none;
+  }
+
+  .intro.is-opening .intro__card {
+    animation: none;
+    opacity: 0;
+  }
+
+  .intro {
+    transition-duration: 0.4s;
+  }
+
+  .intro-petal,
+  .intro-cloud {
+    display: none;
+  }
+}
