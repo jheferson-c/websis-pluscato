@@ -44,7 +44,4 @@
     <circle cy="2" r="14"/>
     <circle cy="2" r="6"/>
   </g>
-
-  <text x="800" y="459" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="5.4" fill="#7a4353">TU FOTO AQUÃ</text>
-  <text x="800" y="500" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-style="italic" fill="#9a756e">Reemplaza esta imagen en assets/fotos/</text>
 </svg>

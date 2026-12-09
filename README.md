@@ -33,12 +33,12 @@ También incluye diseño responsive, animaciones suaves, pétalos decorativos, b
 ├── script.js               ← fecha, canciones y galería
 ├── assets/
 │   ├── favicon.svg
-│   ├── fotos/              ← coloca aquí tus fotografías
-│   │   ├── portada.svg     (ejemplo: reemplázala por portada.jpg)
-│   │   ├── familia.svg
-│   │   ├── transicion.svg
-│   │   ├── cierre.svg
-│   │   ├── recuerdo-1.svg … recuerdo-6.svg
+│   ├── fotos/              ← fotografías de la invitación
+│   │   ├── portada.jpg     ← foto principal
+│   │   ├── familia.jpg     ← foto de la sección de padres
+│   │   ├── cierre.jpg      ← foto final junto al QR
+│   │   ├── recuerdo-1.jpg … recuerdo-6.jpg  ← galería
+│   │   ├── transicion.svg  ← fondo decorativo de la cuenta regresiva
 │   │   └── placeholder.svg (imagen de respaldo)
 │   ├── qr/
 │   │   ├── qr-fotos.png    ← QR real de la carpeta Recuerdos 15 años
@@ -91,13 +91,29 @@ Copia tus fotos dentro de `assets/fotos/` con estos nombres:
 
 | Archivo | Uso |
 | --- | --- |
-| `portada.svg` | Foto principal de la portada y del reproductor |
-| `familia.svg` | Foto de infancia o familiar |
-| `transicion.svg` | Foto de fondo de la cuenta regresiva |
-| `cierre.svg` | Foto final junto al QR |
-| `recuerdo-1.svg` … `recuerdo-6.svg` | Galería “Mis Recuerdos” |
+| `portada.jpg` | Foto principal de la portada |
+| `familia.jpg` | Foto de la sección “Mis Padres” |
+| `cierre.jpg` | Foto final junto al QR |
+| `recuerdo-1.jpg` … `recuerdo-6.jpg` | Galería “Mis Recuerdos” |
+| `transicion.svg` | Fondo decorativo de la cuenta regresiva |
 
-> Los archivos actuales son ejemplos en formato `.svg`. Si usas `.jpg`, cambia también la extensión en el HTML/JS (ver opción B), o guarda tus fotos como los mismos nombres cambiando la extensión en las rutas.
+> Las fotos actuales ya están colocadas y optimizadas en `.jpg`. Los archivos `.svg` antiguos se conservan como plantillas vacías (sin el texto “TU FOTO AQUÍ”). Si reemplazas una foto, usa el mismo nombre o cambia la ruta en el HTML/JS.
+
+**Qué foto está en cada lugar ahora:**
+
+| Archivo | Contenido actual |
+| --- | --- |
+| `portada.jpg` | Retrato de los 15 años con corona (fondo de campo). |
+| `familia.jpg` | Padre e hija sonriendo. |
+| `cierre.jpg` | Retrato de los 15 años mirando de lado (jardín). |
+| `recuerdo-1.jpg` | La niña disfrazada de hada (infancia). |
+| `recuerdo-2.jpg` | Selfie de mamá e hija en el auto. |
+| `recuerdo-3.jpg` | En la iglesia, junto a una niña. |
+| `recuerdo-4.jpg` | Fiesta de cumpleaños con globos. |
+| `recuerdo-5.jpg` | Retrato de los 15 años de perfil. |
+| `recuerdo-6.jpg` | Selfie cercana de mamá e hija. |
+
+> Si prefieres otra combinación, intercambia los archivos manteniendo los nombres y todo seguirá funcionando.
 
 ### Opción B: usar tus propios nombres
 
@@ -126,8 +142,8 @@ Abre `script.js` y busca `CONFIG.gallery`:
 
 ```js
 gallery: [
-  { src: "./assets/fotos/recuerdo-1.svg", caption: "Mi infancia" },
-  { src: "./assets/fotos/recuerdo-2.svg", caption: "Con mi familia" },
+  { src: "./assets/fotos/recuerdo-1.jpg", caption: "Mi infancia" },
+  { src: "./assets/fotos/recuerdo-2.jpg", caption: "Con mi familia" },
   // ...
 ],
 ```
@@ -285,7 +301,8 @@ Después activa Pages como se indica arriba (Settings → Pages → Deploy from 
 ## Créditos y licencias
 
 - Tipografías: **Great Vibes**, **Cormorant Garamond** y **Montserrat**, disponibles gratis en Google Fonts.
-- Imágenes de ejemplo y QR: generados localmente para este proyecto; reemplázalos por tus propios archivos.
+- Fotografías: proporcionadas por la familia de la quinceañera.
+- QR e iconos decorativos: generados localmente para este proyecto.
 - Código: libre para usar y personalizar en tu invitación.
 
 Hecho con cariño para una noche inolvidable. ✨

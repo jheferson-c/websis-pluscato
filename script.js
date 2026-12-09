@@ -64,15 +64,16 @@ const CONFIG = {
      · Para REEMPLAZARLA: cambia el "src" o el archivo en
        assets/fotos/ conservando el mismo nombre.
      · "caption" es el texto que aparece debajo de la Polaroid.
-     Recomendación: fotos cuadradas (1:1) para que se vean mejor.
+     · Las fotos se recortan en cuadrado; procura que la cara
+       quede en la parte superior o central de la imagen.
      --------------------------------------------------------- */
   gallery: [
-    { src: "./assets/fotos/recuerdo-1.svg", caption: "Mi infancia" },
-    { src: "./assets/fotos/recuerdo-2.svg", caption: "Con mi familia" },
-    { src: "./assets/fotos/recuerdo-3.svg", caption: "Mi primer viaje" },
-    { src: "./assets/fotos/recuerdo-4.svg", caption: "Risas de siempre" },
-    { src: "./assets/fotos/recuerdo-5.svg", caption: "Mi lugar favorito" },
-    { src: "./assets/fotos/recuerdo-6.svg", caption: "Un día soñado" },
+    { src: "./assets/fotos/recuerdo-1.jpg", caption: "Mi infancia" },
+    { src: "./assets/fotos/recuerdo-2.jpg", caption: "Con mi familia" },
+    { src: "./assets/fotos/recuerdo-3.jpg", caption: "Día especial" },
+    { src: "./assets/fotos/recuerdo-4.jpg", caption: "Risas de siempre" },
+    { src: "./assets/fotos/recuerdo-5.jpg", caption: "Mis quince" },
+    { src: "./assets/fotos/recuerdo-6.jpg", caption: "Siempre juntos" },
   ],
 
   /* ✏️ Pétalos decorativos: true para mostrarlos, false para ocultarlos. */
