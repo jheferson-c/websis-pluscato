@@ -3,7 +3,7 @@
 Invitación web interactiva de 15 años, hecha **solo con HTML, CSS y JavaScript vanilla**.
 No usa frameworks, backend ni servicios de pago, y está lista para publicarse gratis en **GitHub Pages**.
 
-**Evento:** sábado 26 de diciembre de 2026, 16:00 pm · Salón de Eventos "Independiente" · Calle Inkaraqay, Sipe Sipe (ref. Plaza 30 de Abril).
+**Evento:** sábado 26 de diciembre de 2026, 16:00 pm · Salón de Eventos "Independiente" · Calle Inkaraqay, Sipe Sipe.
 
 ---
 
