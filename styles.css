@@ -1287,8 +1287,22 @@ body.is-locked {
   letter-spacing: 0.02em;
 }
 
+.event__note {
+  width: min(100%, 540px);
+  margin: clamp(2rem, 4vw, 2.8rem) auto 0;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--muted);
+}
+
 .event__action {
-  margin-top: clamp(2rem, 4vw, 2.8rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
   text-align: center;
 }
 

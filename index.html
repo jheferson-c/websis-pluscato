@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=2026-12-09c">
+  <link rel="stylesheet" href="./styles.css?v=2026-12-09d">
 
   <!-- Si JavaScript está desactivado, mostramos el contenido sin animaciones -->
   <noscript>
@@ -411,11 +411,20 @@
         </article>
       </div>
 
-      <!-- ✏️ ENLACE DE GOOGLE MAPS (reemplaza el href) -->
+      <!-- ✏️ ENLACES DE GOOGLE MAPS (reemplaza los href)
+           El botón principal abre la ruta desde la plaza principal de Sipe Sipe
+           hasta el salón. El secundario solo muestra el punto en el mapa. -->
+      <p class="event__note reveal">
+        Desde la plaza principal de Sipe Sipe (Plaza 30 de Abril), el camino al salón
+        es corto: sigue la ruta marcada en el mapa.
+      </p>
       <div class="event__action reveal">
-        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Inkaraqay%2C%20Sipe%20Sipe%2C%20Cochabamba%2C%20Bolivia" target="_blank" rel="noopener noreferrer">
-          Ver ubicación
+        <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Plaza%2030%20de%20Abril%2C%20Sipe%20Sipe%2C%20Cochabamba%2C%20Bolivia&amp;destination=Calle%20Inkaraqay%2C%20Sipe%20Sipe%2C%20Cochabamba%2C%20Bolivia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">
+          Cómo llegar desde la plaza
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Inkaraqay%2C%20Sipe%20Sipe%2C%20Cochabamba%2C%20Bolivia" target="_blank" rel="noopener noreferrer">
+          Ver el local en el mapa
         </a>
       </div>
     </div>
@@ -504,6 +513,6 @@
   <!-- Aviso flotante (por ejemplo, si falta el MP3) -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./script.js?v=2026-12-09c"></script>
+  <script src="./script.js?v=2026-12-09d"></script>
 </body>
 </html>
