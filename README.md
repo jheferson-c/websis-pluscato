@@ -104,13 +104,13 @@ Copia tus fotos dentro de `assets/fotos/` con estos nombres:
 | Archivo | Contenido actual |
 | --- | --- |
 | `portada.jpg` | Retrato de los 15 años con corona (fondo de campo). |
-| `familia.jpg` | Padre e hija sonriendo. |
+| `familia.jpg` | Isabel con su papá (ahora en la galería). |
 | `cierre.jpg` | Retrato de los 15 años mirando de lado (jardín). |
 | `recuerdo-1.jpg` | La niña disfrazada de hada (infancia). |
 | `recuerdo-2.jpg` | Selfie de mamá e hija en el auto. |
 | `recuerdo-3.jpg` | En la iglesia, junto a una niña. |
 | `recuerdo-4.jpg` | Fiesta de cumpleaños con globos. |
-| `recuerdo-5.jpg` | Retrato de los 15 años de perfil. |
+| `recuerdo-5.jpg` | Retrato de los 15 años de perfil (ahora en “Mis Padres”). |
 | `recuerdo-6.jpg` | Selfie cercana de mamá e hija. |
 
 > Si prefieres otra combinación, intercambia los archivos manteniendo los nombres y todo seguirá funcionando.

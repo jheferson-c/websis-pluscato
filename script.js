@@ -73,7 +73,7 @@ const CONFIG = {
     { src: "./assets/fotos/recuerdo-2.jpg", caption: "Con mi familia" },
     { src: "./assets/fotos/recuerdo-3.jpg", caption: "Día especial" },
     { src: "./assets/fotos/recuerdo-4.jpg", caption: "Risas de siempre" },
-    { src: "./assets/fotos/recuerdo-5.jpg", caption: "Mis quince" },
+    { src: "./assets/fotos/familia.jpg", caption: "Con mi papá" },
     { src: "./assets/fotos/recuerdo-6.jpg", caption: "Siempre juntos" },
   ],
 
