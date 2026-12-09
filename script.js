@@ -63,8 +63,8 @@ const CONFIG = {
      · Para QUITAR una foto: borra su bloque completo.
      · Para REEMPLAZARLA: cambia el "src" o el archivo en
        assets/fotos/ conservando el mismo nombre.
-     · "caption" ya NO se muestra debajo de la foto: se usa
-       como texto alternativo y en el visor ampliado.
+     · "caption" no se muestra en ningún lado: solo es el texto
+       alternativo (accesibilidad).
      · Las fotos se recortan en cuadrado; procura que la cara
        quede en la parte superior o central de la imagen.
      --------------------------------------------------------- */
@@ -227,8 +227,8 @@ function renderGallery() {
     image.width = 800;
     image.height = 800;
 
-    // Nota: las Polaroids ya no muestran texto debajo de la foto.
-    // "caption" se conserva solo para el texto alternativo y el visor ampliado.
+    // Nota: las fotos no muestran ningún texto (ni en la Polaroid ni al ampliarla).
+    // "caption" se conserva solo como texto alternativo para accesibilidad.
 
     button.append(image);
     figure.append(button);
@@ -254,7 +254,6 @@ function renderGallery() {
    ============================================================ */
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
 const lightboxClose = document.getElementById("lightboxClose");
 const lightboxPrev = document.getElementById("lightboxPrev");
 const lightboxNext = document.getElementById("lightboxNext");
@@ -263,7 +262,7 @@ let currentPhoto = 0;
 let lastFocusedElement = null;
 
 function openLightbox(index) {
-  if (!lightbox || !lightboxImg || !lightboxCaption) return;
+  if (!lightbox || !lightboxImg) return;
   if (galleryData.length === 0) return;
 
   currentPhoto = (index + galleryData.length) % galleryData.length;
@@ -271,7 +270,6 @@ function openLightbox(index) {
 
   lightboxImg.src = photo.src;
   lightboxImg.alt = photo.caption || "Recuerdo";
-  lightboxCaption.textContent = photo.caption || "";
 
   if (lightbox.hidden) {
     lastFocusedElement = document.activeElement;

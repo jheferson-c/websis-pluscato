@@ -152,7 +152,7 @@ gallery: [
 - **Quitar:** borra la línea completa.
 - **Reemplazar:** cambia el archivo o solo el `src`.
 - La galería y su visor ampliado se actualizan solos.
-- El `caption` **no se muestra debajo de la Polaroid** (los marcos quedan solo con la foto). Se usa como texto alternativo y en el visor ampliado. Puedes mantenerlo o borrarlo.
+- El `caption` **no se muestra** debajo de la Polaroid ni en el visor ampliado (los marcos quedan solo con la foto). Se usa únicamente como texto alternativo para accesibilidad. Puedes mantenerlo o borrarlo.
 
 ---
 

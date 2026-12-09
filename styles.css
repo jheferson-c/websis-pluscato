@@ -1077,22 +1077,6 @@ h1, h2, h3, p {
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-.polaroid figcaption {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 15px;
-  padding: 0 4px;
-  font-family: var(--font-script);
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-  line-height: 1.1;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--rose-deep);
-}
-
 .polaroid-wrap:hover .polaroid,
 .polaroid-wrap:focus-within .polaroid {
   transform: rotate(0deg) translateY(-10px) scale(1.02);
@@ -1155,14 +1139,6 @@ body.is-locked {
   background: #fff;
   border-radius: 4px;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
-}
-
-.lightbox__figure figcaption {
-  margin-top: 1rem;
-  font-family: var(--font-script);
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  line-height: 1.2;
-  color: var(--blush);
 }
 
 .lightbox__close {
@@ -1888,12 +1864,6 @@ body.is-locked {
     width: 56px;
     height: 18px;
     top: -9px;
-  }
-
-  .polaroid figcaption {
-    bottom: 11px;
-    left: 6px;
-    right: 6px;
   }
 
   .qr-card {
