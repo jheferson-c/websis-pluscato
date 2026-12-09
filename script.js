@@ -63,7 +63,8 @@ const CONFIG = {
      · Para QUITAR una foto: borra su bloque completo.
      · Para REEMPLAZARLA: cambia el "src" o el archivo en
        assets/fotos/ conservando el mismo nombre.
-     · "caption" es el texto que aparece debajo de la Polaroid.
+     · "caption" ya NO se muestra debajo de la foto: se usa
+       como texto alternativo y en el visor ampliado.
      · Las fotos se recortan en cuadrado; procura que la cara
        quede en la parte superior o central de la imagen.
      --------------------------------------------------------- */
@@ -226,11 +227,11 @@ function renderGallery() {
     image.width = 800;
     image.height = 800;
 
-    const caption = document.createElement("figcaption");
-    caption.textContent = photo.caption || "";
+    // Nota: las Polaroids ya no muestran texto debajo de la foto.
+    // "caption" se conserva solo para el texto alternativo y el visor ampliado.
 
     button.append(image);
-    figure.append(button, caption);
+    figure.append(button);
     wrapper.append(figure);
     fragment.append(wrapper);
   });
