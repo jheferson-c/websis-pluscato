@@ -841,6 +841,18 @@ function initIntro() {
 
   document.documentElement.classList.add("intro-locked");
 
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  const resetScrollToTop = () => {
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousBehavior;
+  };
+
   if (enter) {
     enter.focus({ preventScroll: true });
   }
@@ -902,7 +914,8 @@ function initIntro() {
     window.setTimeout(() => {
       intro.remove();
       unlockScroll();
-      window.scrollTo({ top: 0, behavior: "auto" });
+      resetScrollToTop();
+      window.setTimeout(resetScrollToTop, 80);
     }, removeDelay);
   };
 
